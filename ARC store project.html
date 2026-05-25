@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARC Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #161618;
+      color: #e8eaed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+
+    .top-wrapper {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+      background: #161618;
+      padding: 12px;
+    }
+
+    .promo {
+      max-width: 1400px;
+      margin: 0 auto 12px;
+      background: #1f2733;
+      border: 1px solid #2a3340;
+      color: #e8eaed;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+    }
+
+    .promo span {
+      color: #8ab4f8;
+      margin-left: 8px;
+      font-weight: bold;
+    }
+
+    .header {
+      max-width: 1400px;
+      margin: auto;
+      background: #202124;
+      border: 1px solid #2f3033;
+      border-radius: 28px;
+      padding: 16px 22px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+
+    .logo-a { color: #4285f4; }
+    .logo-r { color: #ea4335; }
+    .logo-c { color: #fbbc05; }
+    .store-text {
+      color: #80868b;
+      font-weight: normal;
+      margin-left: 6px;
+    }
+
+    .nav-link {
+      color: #bdc1c6;
+      font-size: 14px;
+      padding: 8px 10px;
+      border-radius: 20px;
+    }
+
+    .nav-link:hover {
+      background: #2d2e31;
+      color: #ffffff;
+    }
+
+    .small-button {
+      border: 1px solid #3c4043;
+      background: transparent;
+      color: #bdc1c6;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+
+    .blue-button {
+      background: #8ab4f8;
+      color: #202124;
+      padding: 12px 26px;
+      border-radius: 24px;
+      font-weight: bold;
+    }
+
+    .main {
+      padding-top: 145px;
+    }
+
+    .section {
+      margin-bottom: 70px;
+    }
+
+    .hero {
+      background: linear-gradient(to bottom, #2a2620, #1a1816);
+      border: 1px solid #2a2622;
+      border-radius: 32px;
+      text-align: center;
+      padding: 75px 24px;
+    }
+
+    .tag {
+      color: #8ab4f8;
+      letter-spacing: 3px;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: 62px;
+      line-height: 1.05;
+      font-weight: normal;
+      margin: 0 0 20px;
+      color: #f1f3f4;
+    }
+
+    .hero p {
+      color: #9aa0a6;
+      font-size: 22px;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 42px;
+      font-weight: normal;
+      color: #f1f3f4;
+      margin-bottom: 32px;
+    }
+
+    .image-box {
+      background: #202124;
+      border-radius: 22px;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .hero-image {
+      max-width: 1000px;
+      height: 430px;
+      margin: 55px auto 0;
+    }
+
+    .product-card {
+      background: #1f2123;
+      border: 1px solid #2a2c2f;
+      border-radius: 24px;
+      padding: 18px;
+    }
+
+    .product-img {
+      height: 230px;
+      margin-bottom: 16px;
+    }
+
+    .product-card h3 {
+      font-size: 16px;
+      margin: 0 0 8px;
+    }
+
+    .price {
+      color: #9aa0a6;
+      font-size: 14px;
+      margin-bottom: 5px;
+    }
+
+    .old-price {
+      color: #80868b;
+      text-decoration: line-through;
+      font-size: 13px;
+    }
+
+    .save {
+      color: #81c995;
+      font-size: 13px;
+      margin-left: 6px;
+    }
+
+    .badge {
+      color: #8ab4f8;
+      font-size: 11px;
+      text-transform: uppercase;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .buy-button {
+      display: inline-block;
+      margin-top: 14px;
+      background: #8ab4f8;
+      color: #202124;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .wide-card {
+      background: #1f2123;
+      border: 1px solid #2a2c2f;
+      border-radius: 32px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 24px;
+    }
+
+    .wide-text {
+      padding: 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .wide-text h2 {
+      margin-bottom: 12px;
+    }
+
+    .wide-text p {
+      color: #9aa0a6;
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .wide-image {
+      min-height: 390px;
+    }
+
+    .category-img {
+      height: 300px;
+      margin-bottom: 16px;
+    }
+
+    .category-title {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .discover-card {
+      background: #1f2123;
+      border: 1px solid #2a2c2f;
+      border-radius: 32px;
+      overflow: hidden;
+    }
+
+    .discover-img {
+      height: 310px;
+    }
+
+    .discover-text {
+      padding: 30px;
+    }
+
+    .discover-text h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .discover-text p {
+      color: #9aa0a6;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .benefit {
+      text-align: center;
+    }
+
+    .benefit-img {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 16px;
+    }
+
+    .footer-top {
+      background: #202124;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .footer {
+      background: #1a1a1c;
+      border-top: 1px solid #3c4043;
+    }
+
+    .footer h4 {
+      color: #f1f3f4;
+      margin-bottom: 15px;
+    }
+
+    .footer li {
+      list-style: none;
+      color: #bdc1c6;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid #3c4043;
+      color: #bdc1c6;
+      text-align: center;
+      padding: 22px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        padding-top: 205px;
+      }
+
+      .hero h1 {
+        font-size: 40px;
+      }
+
+      h2 {
+        font-size: 34px;
+      }
+
+      .wide-card {
+        grid-template-columns: 1fr;
+      }
+
+      .wide-text {
+        padding: 32px;
+      }
+
+      .hero-image,
+      .wide-image {
+        height: 280px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="top-wrapper">
+    <div class="promo">
+      Shop refreshing latest deals on the latest ARC devices.
+      <span>Shop now</span>
+    </div>
+
+    <header class="header">
+      <div class="flex items-center gap-5 flex-wrap">
+        <div class="logo">
+          <span class="logo-a">A</span><span class="logo-r">R</span><span class="logo-c">C</span>
+          <span class="store-text">Store</span>
+        </div>
+
+        <nav class="flex-1 flex justify-center flex-wrap gap-2">
+          <a class="nav-link">Phones</a>
+          <a class="nav-link">Merch</a>
+          <a class="nav-link">Watches & Trackers</a>
+          <a class="nav-link">Earbuds</a>
+          <a class="nav-link">Smart Home</a>
+          <a class="nav-link">Tablets</a>
+          <a class="nav-link">Accessories</a>
+          <a class="nav-link">Offers</a>
+          <a class="nav-link">Support</a>
+        </nav>
+
+        <div class="flex gap-2">
+          <button class="small-button">Search</button>
+          <button class="small-button">Cart 0</button>
+          <button class="small-button">Sign in</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="main max-w-7xl mx-auto px-5">
+
+    <section class="hero section">
+      <div class="tag">New Launches</div>
+      <h1>ARC Store for ARC Made<br>Devices & Accessories</h1>
+      <p>Feel-good deals for feel-good days.</p>
+      <button class="blue-button">Shop new launches</button>
+
+      <div class="image-box hero-image">
+        <img src="https://lh3.googleusercontent.com/erYMqnUpw8i8Isz8YdJ091yaRV1dE7KCPi8LvlWF04gh28q8ONUni32HgNTyiWK2iVdpwztM4UMp0LK6s5KynW8eaIn5WvCNJQ=s6000-w6000-e365-rw-v0-nu" alt="Hero image">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Popular on the ARC Store.</h2>
+      <div id="popular" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
+    </section>
+
+    <section class="wide-card section">
+      <div class="wide-text">
+        <div class="tag">ARC Store</div>
+        <h2>ARC innovation in your phone plan.</h2>
+        <p>Do more of what you love with your favorite ARC devices. ARC Fi Wireless offers ultra-reliable 5G speed and industry-leading security.</p>
+        <a class="save">Learn more →</a>
+      </div>
+      <div class="image-box wide-image">
+        <img src="https://lh3.googleusercontent.com/XbIZeEZ8jvQg3zC3v8u6OZjUd2B3UTB2AoqmwPxCFuDkp2NVSfIZF6eDNzIM4P4yaWX_KYI4e_MEk-DApLcEd98oYL523bncnXLgWQ=s6000-w6000-e365-rw-v0-nu" alt="">
+      </div>
+    </section>
+
+    <section id="features" class="section"></section>
+
+    <section class="section">
+      <h2>Shop popular categories.</h2>
+      <div id="categories" class="grid grid-cols-2 md:grid-cols-4 gap-5"></div>
+    </section>
+
+    <section id="nest" class="section"></section>
+
+    <section class="section">
+      <h2>Discover the world of ARC.</h2>
+      <div id="discover" class="grid md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <section class="wide-card section">
+      <div class="image-box wide-image">
+        <img src="https://your.merch.google/media/catalog/product/g/g/ggl2273_002.png" alt="">
+      </div>
+      <div class="wide-text">
+        <h2>For the real ARC fans.</h2>
+        <button class="blue-button">Explore merch</button>
+      </div>
+    </section>
+
+    <section class="wide-card section">
+      <div class="wide-text">
+        <h2>Get news, offers, cart reminders, personalized emails, and surveys from the ARC Store.</h2>
+        <button class="blue-button">Sign in and sign up</button>
+      </div>
+      <div class="image-box wide-image">
+        <img src="https://lh3.googleusercontent.com/VzFMiP7UnnD8-PEu7W_AW0hWa2pZlYcVNdVmqZg6whjU73OtmfDbxJtmeJ_-F2nlIPwV-dwd42U_qAceRAQ28V73cIRocFi_3A=s6000-w6000-e365-rw-v0-nu" alt="">
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="text-center">Why buy on the ARC Store.</h2>
+      <div id="benefits" class="grid grid-cols-2 md:grid-cols-4 gap-8"></div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <h2>Get 10% off your next purchase.</h2>
+      <p class="text-[#bdc1c6] mb-6">Be the first to know about ARC Store news, tips, and offers.</p>
+      <button class="blue-button">Sign in and sign up</button>
+    </div>
+
+    <div id="footerLinks" class="max-w-7xl mx-auto px-5 py-12 grid grid-cols-2 md:grid-cols-4 gap-8"></div>
+
+    <div class="footer-bottom">
+      India · English · Privacy · Terms of Sale · Terms of Service · About our ads · Sales tax
+    </div>
+  </footer>
+
+  <script>
+    const popular = [
+      ["MARK 10 Pro and Pro XL", "₹1,06,999", "₹1,24,999", "Save ₹18,000", "https://lh3.googleusercontent.com/D93LpE5G1J_UNtPaod5Zr1dlJkRXi68DM6NVI-dRpmAV5P9BKAy8GW7Wn3jEnVyJWFJXYMkCWv3U15bvz8wQPTjSp8JbTZbz1g=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK 10 Pro Fold", "₹1,72,999", "₹1,99,999", "Save ₹27,000", "https://lh3.googleusercontent.com/Bk-0c89qThGdgx75jEyOMs-0fwHpyx--gs8a8dsuwFdxrl9pZXj-2V-0TDOBTdQc9kRYOq9TLojjVddEzzY25MQB3eQEIg3bAOo=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK 10", "₹79,999", "₹89,999", "Save ₹10,000", "https://lh3.googleusercontent.com/uKS6tpepgnOv8cPyZiguZjy78QN3u4t8AYgtrLNJPbNUYwq1RXBC9R3q4xx-4gCSYkKJXzxAJvFfurgmkGLB28VcSMRAEMvHNQ=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK 10a", "₹49,999", "₹52,999", "Save ₹3,000", "https://lh3.googleusercontent.com/Mi3Tr01OeAvVFiUDEy0skZ_WoDhiD33pzCAUzIfx2wJWMXkBt4nYUJK_NpPkQbidUL9VA4SQWD3lBw46N5B6W-jS5R8L5GnKryE=w1480-h1480-rw-nu"],
+      ["MARK Watch 4", "₹38,999", "₹43,999", "Save ₹5,000", "https://lh3.googleusercontent.com/5HeAWMTn62ZSXMgnDewqkrU0PmcgYuN5U0O5UDl-Z_yK3rKIoZUfnAcS8A6w56tBcxw1K6ULsWP1acDJZkSSbL-e3kPIXeThgR4=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Buds Pro 2", "₹21,999", "₹25,999", "Save ₹4,000", "https://lh3.googleusercontent.com/cr9JBzG8-gfGTc6uhT2S-_gRvFhf9aYAUeBWRQU_nhUx_7jx-oWDZorKTUAv6o4XylUkXxisJBbIp0qciDx9KD0A-yPRX7zeBi4v=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Buds 2a", "₹14,999", "", "", "https://lh3.googleusercontent.com/ZDl-WDzCiIZ6bEgj__y4bWs6ps8okZOnKKVs6HwUkV34WkLJ8iJWkgTcjEWLyoWNES22ZgHlk_M6AitmAFKdtpmj1YjdAF2P0-8T=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Cam Outdoor", "₹17,999", "", "", "https://lh3.googleusercontent.com/1Gj6TsP53Zty714HPMevtY7iIkBZGixxLwbTjGUlydnTPLc1DW7wv-fIodub4cLEP5kwBN59dZhn3IBjtVZcFMiGVa6Vc143PkGA=s4092-w4092-e365-rw-v0-nu"],
+      ["MARK Cam Indoor", "₹11,999", "", "", "https://lh3.googleusercontent.com/719og2zGk_0SFlw_2--5y7AXJK4nJEsQCLR3762J1PddFuOvl7pNRHoLlInK-UdIiTGR7XfdZx3AGzDmXpwK8Kca5LPCGbzxSjw=s0"],
+      ["MARK Doorbell", "₹19,999", "", "", "https://lh3.googleusercontent.com/1Gj6TsP53Zty714HPMevtY7iIkBZGixxLwbTjGUlydnTPLc1DW7wv-fIodub4cLEP5kwBN59dZhn3IBjtVZcFMiGVa6Vc143PkGA=s4092-w4092-e365-rw-v0-nu"]
+    ];
+
+    const features = [
+      ["MARK 10 Pro and Pro XL", "Meet the new status pro.", "https://lh3.googleusercontent.com/D93LpE5G1J_UNtPaod5Zr1dlJkRXi68DM6NVI-dRpmAV5P9BKAy8GW7Wn3jEnVyJWFJXYMkCWv3U15bvz8wQPTjSp8JbTZbz1g=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK 10", "Do spectacular, on the regular.", "https://lh3.googleusercontent.com/uKS6tpepgnOv8cPyZiguZjy78QN3u4t8AYgtrLNJPbNUYwq1RXBC9R3q4xx-4gCSYkKJXzxAJvFfurgmkGLB28VcSMRAEMvHNQ=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK 10a", "The real deal.", "https://lh3.googleusercontent.com/Mi3Tr01OeAvVFiUDEy0skZ_WoDhiD33pzCAUzIfx2wJWMXkBt4nYUJK_NpPkQbidUL9VA4SQWD3lBw46N5B6W-jS5R8L5GnKryE=w1480-h1480-rw-nu"],
+      ["MARK 10 Pro Fold", "Unfold extraordinary.", "https://lh3.googleusercontent.com/Bk-0c89qThGdgx75jEyOMs-0fwHpyx--gs8a8dsuwFdxrl9pZXj-2V-0TDOBTdQc9kRYOq9TLojjVddEzzY25MQB3eQEIg3bAOo=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Watch 4", "Precision crafted. Performance ready.", "https://lh3.googleusercontent.com/5HeAWMTn62ZSXMgnDewqkrU0PmcgYuN5U0O5UDl-Z_yK3rKIoZUfnAcS8A6w56tBcxw1K6ULsWP1acDJZkSSbL-e3kPIXeThgR4=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Buds Pro 2", "Light ears ahead.", "https://lh3.googleusercontent.com/cr9JBzG8-gfGTc6uhT2S-_gRvFhf9aYAUeBWRQU_nhUx_7jx-oWDZorKTUAv6o4XylUkXxisJBbIp0qciDx9KD0A-yPRX7zeBi4v=s6000-w6000-e365-rw-v0-nu"],
+      ["MARK Buds 2a", "Unbelievable sound. Unreal value.", "https://lh3.googleusercontent.com/ZDl-WDzCiIZ6bEgj__y4bWs6ps8okZOnKKVs6HwUkV34WkLJ8iJWkgTcjEWLyoWNES22ZgHlk_M6AitmAFKdtpmj1YjdAF2P0-8T=s6000-w6000-e365-rw-v0-nu"]
+    ];
+
+    const categories = [
+      ["Watches & Trackers", "https://lh3.googleusercontent.com/rZGnrgccbNFLkq6oul31AnIYGMiSXFVrPbmJykrofy4TjwyqPaPVbNdwbNlmvogp6Q8LtwF22jq_Oppnoou8ZUgtZhfULABBPM4N=s6000-w6000-e365-rw-v0-nu"],
+      ["Earbuds", "https://lh3.googleusercontent.com/xv1weHAv2k7M1vJJx-Qx5ZDjcUZk11gzfj_JIgBAlyZo-XXH7m15Lfgi9kK4XxmiUGHxPuuxFe-GwbVvwoBG7l5AS9A4bFK2tPA=s6000-w6000-e365-rw-v0-nu"],
+      ["Cameras", "https://lh3.googleusercontent.com/1Gj6TsP53Zty714HPMevtY7iIkBZGixxLwbTjGUlydnTPLc1DW7wv-fIodub4cLEP5kwBN59dZhn3IBjtVZcFMiGVa6Vc143PkGA=s4092-w4092-e365-rw-v0-nu"],
+      ["Doorbells", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_UJTr_GX9WK5rtJ09B3sTHhw_thZIE2gGyw&s6000-w6000-e365-rw-v0-nu"]
+    ];
+
+    const nest = [
+      ["MARK Cam Outdoor", "Outsmart the unknown with 2K and Gemini.", "https://lh3.googleusercontent.com/1Gj6TsP53Zty714HPMevtY7iIkBZGixxLwbTjGUlydnTPLc1DW7wv-fIodub4cLEP5kwBN59dZhn3IBjtVZcFMiGVa6Vc143PkGA=s4092-w4092-e365-rw-v0-nu"],
+      ["MARK Cam Indoor", "More insight inside with 2K and Gemini.", "https://lh3.googleusercontent.com/719og2zGk_0SFlw_2--5y7AXJK4nJEsQCLR3762J1PddFuOvl7pNRHoLlInK-UdIiTGR7XfdZx3AGzDmXpwK8Kca5LPCGbzxSjw=s0"],
+      ["MARK Doorbell", "2K sharp. Gemini smarts. At your door.", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS_UJTr_GX9WK5rtJ09B3sTHhw_thZIE2gGyw&s6000-w6000-e365-rw-v0-nu"]
+    ];
+
+    const discover = [
+      ["Continuous updates. Constant delight.", "Every MARK Drop brings you new and improved features, including the latest AI innovations.", "https://lh3.googleusercontent.com/5_azUitIhZAeOuSl5PPV4zjRABD6HMAq4ZwV4DY9-z9RbA3_yrmZpFKnAj7GZ7_dSbWKD7HdlJh3YK74fppIU4kYCsG-ICIuUWQ=s6000-w6000-e365-rw-v0-nu"],
+      ["Switch over. Don't start over.", "MARK makes switching simple, from transferring data to using MARK features.", "https://lh3.googleusercontent.com/Qu3F_vbHKAUt4vNbUtQKFyk8JHeLRf_jrTZ-Fk_787JbyyIvopI1zFaH8caK8d1v7fY8ro76E4LGerPPa23uUTNRklDMUboVgA=s6000-w6000-e365-rw-v0-nu"]
+    ];
+
+    const benefits = [
+      "Finance with 0% APR for 36 months.",
+      "Free shipping.",
+      "Get our price match promise.",
+      "Free and easy returns."
+    ];
+
+    const footerLinks = [
+      ["Help", "Contact us", "Find a store", "Support", "Promotions terms", "Order status", "Returns"],
+      ["Shop", "Phones", "Watches & Trackers", "Earbuds", "Smart Home", "Tablets", "Accessories", "Offers"],
+      ["About ARC Store", "Why ARC Store", "Financing", "Trade-in", "Student & Educator offers", "First responder offers", "Military offers"],
+      ["About ARC", "About ARC", "ARC store and policies", "Sustainability"]
+    ];
+
+    document.getElementById("popular").innerHTML = popular.map(item => `
+      <div class="product-card">
+        ${item[2] ? `<p class="badge">Special Offer</p>` : ""}
+        <div class="image-box product-img"><img src="${item[4]}" alt=""></div>
+        <h3>${item[0]}</h3>
+        <p class="price">From ${item[1]}</p>
+        ${item[2] ? `<span class="old-price">${item[2]}</span><span class="save">${item[3]}</span>` : ""}
+        <br><a class="buy-button">Buy</a>
+      </div>
+    `).join("");
+
+    document.getElementById("features").innerHTML = features.map((item, index) => `
+      <div class="wide-card">
+        <div class="wide-text ${index % 2 ? "md:order-2" : ""}">
+          <h2>${item[0]}</h2>
+          <p>${item[1]}</p>
+          <a class="save">Learn more →</a>
+        </div>
+        <div class="image-box wide-image"><img src="${item[2]}" alt=""></div>
+      </div>
+    `).join("");
+
+    document.getElementById("categories").innerHTML = categories.map(item => `
+      <div>
+        <div class="image-box category-img"><img src="${item[1]}" alt=""></div>
+        <p class="category-title">${item[0]}</p>
+      </div>
+    `).join("");
+
+    document.getElementById("nest").innerHTML = nest.map((item, index) => `
+      <div class="wide-card">
+        <div class="wide-text ${index % 2 ? "md:order-2" : ""}">
+          <h2>${item[0]}</h2>
+          <p>${item[1]}</p>
+          <a class="save">Learn more →</a>
+        </div>
+        <div class="image-box wide-image"><img src="${item[2]}" alt=""></div>
+      </div>
+    `).join("");
+
+    document.getElementById("discover").innerHTML = discover.map(item => `
+      <div class="discover-card">
+        <div class="image-box discover-img"><img src="${item[2]}" alt=""></div>
+        <div class="discover-text">
+          <h3>${item[0]}</h3>
+          <p>${item[1]}</p>
+          <a class="save">Learn more →</a>
+        </div>
+      </div>
+    `).join("");
+
+    document.getElementById("benefits").innerHTML = benefits.map(item => `
+      <div class="benefit">
+        <div class="image-box benefit-img">
+          <img src="https://i.etsystatic.com/35433896/r/il/038bb0/3912578333/il_570xN.3912578333_21vp.jpg" alt="">
+        </div>
+        <h3>${item}</h3>
+        <a class="save">Learn more</a>
+      </div>
+    `).join("");
+
+    document.getElementById("footerLinks").innerHTML = footerLinks.map(column => `
+      <div>
+        <h4>${column[0]}</h4>
+        <ul>
+          ${column.slice(1).map(link => `<li>${link}</li>`).join("")}
+        </ul>
+      </div>
+    `).join("");
+  </script>
+
+</body>
+</html>
